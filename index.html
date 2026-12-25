@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF6EC">
+  <title>부산픽 가이드 — 부산 식당안내소</title>
+  <meta name="description" content="직접 다녀와 촬영한 곳만 소개하는 부산 식도락 쿠폰북 · 부산 식당안내소. 사장님 무료 촬영 접수 중.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="부산픽 가이드 홈">
+      <span class="brand-mark" aria-hidden="true">食</span>
+      <span class="brand-text">
+        <span class="brand-name" data-bind="brandName">부산픽 가이드</span>
+        <span class="brand-sub" data-bind="brandSub">부산 식당안내소</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="#find">식당 찾기</a>
+      <a href="#partner">촬영·제휴</a>
+      <a href="#roadmap">운영 노트</a>
+    </nav>
+    <a class="cafe-btn" id="cafeLinkTop" href="#" target="_blank" rel="noopener">네이버 카페</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ① 메인 배너 영역 (메인 배너 광고 자리) -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="slot-label"><span>메인 배너 자리</span> · 제휴</p>
+        <h1 id="heroTitle">직접 다녀와 촬영한 곳만 소개하는<br><em>부산 식도락 쿠폰북</em></h1>
+        <p class="hero-lead">오픈 기념 <strong>무료 촬영 접수 중</strong> · 인쇄비 0원 디지털 쿠폰북</p>
+        <ul class="hero-badges" aria-label="핵심 특징">
+          <li class="pill pill-ink">직접 촬영</li>
+          <li class="pill pill-ink">8채널 동시 노출</li>
+          <li class="pill pill-coral">샤오홍슈 · 중국 관광객</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#partner">사장님 무료 촬영 안내</a>
+          <a class="btn btn-ghost" href="#find">식당 찾기</a>
+        </div>
+      </div>
+      <aside class="hero-note" aria-label="메인 배너 광고 자리 안내">
+        <p class="hero-note-kicker">초기 운영 안내</p>
+        <p>이 영역은 <strong>메인 배너 광고 자리</strong>입니다. 지금은 광고 대신 안내 문구로 채워 두고, 촬영 레퍼런스가 쌓이면 제휴 업체 배너가 들어갑니다.</p>
+        <p class="small">※ 시안 v1 · 샘플 3곳은 실제 촬영 후 교체됩니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ② 동네 필터 + 카테고리 필터 -->
+  <section id="find" class="section section-find" aria-labelledby="findTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">FIND · 探す</p>
+        <h2 id="findTitle">동네·카테고리로 찾기</h2>
+        <p class="section-desc">직접 다녀와 촬영한 식당만 올라옵니다.</p>
+      </div>
+      <div class="filter" role="group" aria-label="권역 필터">
+        <p class="filter-label">동네</p>
+        <div class="chips" id="zoneChips"></div>
+      </div>
+      <div class="filter" role="group" aria-label="카테고리 필터">
+        <p class="filter-label">카테고리</p>
+        <div class="chips" id="catChips"></div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ③ 상단 고정 추천 섹션 (상단 고정 유료 자리) -->
+  <section class="section section-pinned" aria-labelledby="pinnedTitle">
+    <div class="wrap">
+      <div class="section-head row-head">
+        <div>
+          <p class="section-kicker">PICK UP · おすすめ</p>
+          <h2 id="pinnedTitle">상단 고정 추천</h2>
+        </div>
+        <p class="slot-note"><span>상단 고정 유료 자리</span> — 오픈 기념으로 지금은 샘플 카드가 들어갑니다.</p>
+      </div>
+      <div class="grid grid-pinned" id="pinnedGrid"></div>
+    </div>
+  </section>
+
+  <!-- ④ 식당 카드 목록 -->
+  <section class="section section-list" aria-labelledby="listTitle">
+    <div class="wrap">
+      <div class="section-head row-head">
+        <div>
+          <p class="section-kicker">STORES · 店</p>
+          <h2 id="listTitle">부산 식당 목록</h2>
+        </div>
+        <p class="slot-note">샘플 3곳 · <button type="button" class="link-btn" id="resetFilter">필터 초기화</button></p>
+      </div>
+      <div class="grid" id="storeGrid"></div>
+      <p class="empty" id="emptyState" hidden>이 동네·카테고리에는 아직 촬영한 식당이 없어요. 다음 촬영 동선을 기다려 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ⑤ 배너·제휴 안내 + 사장님 무료 촬영 신청 -->
+  <section id="partner" class="section section-partner" aria-labelledby="partnerTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">PARTNER · 案内</p>
+        <h2 id="partnerTitle">사장님 무료 촬영 · 제휴 안내</h2>
+        <p class="section-desc">한 번 촬영하면 <strong>8곳에 동시 노출</strong>. 직접 다녀와 사진·영상을 찍어 무료로 홍보해 드립니다.</p>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card">
+          <p class="tier-tag">기본</p>
+          <h3>일반 등록 <span class="free">무료</span></h3>
+          <p>직접 촬영한 사진·영상과 소개글을 사이트에 등록. 8채널 동시 노출.</p>
+          <p class="tier-small">촬영 레퍼런스 단계에서 기본 제공</p>
+        </article>
+        <article class="tier-card tier-featured">
+          <p class="tier-tag">추천 자리</p>
+          <h3>상단 고정 <span class="paid">제휴</span></h3>
+          <p>목록 위 “상단 고정 추천” 영역에 카드 노출. 직접 촬영·추천 배지.</p>
+          <p class="tier-small">반응 좋은 업체만 제휴업체로 등록</p>
+        </article>
+        <article class="tier-card">
+          <p class="tier-tag">메인</p>
+          <h3>메인 배너 <span class="paid">제휴</span></h3>
+          <p>첫 화면 메인 배너 자리. 가장 눈에 띄는 상단 노출.</p>
+          <p class="tier-small">방문·쿠폰 숫자가 증명된 뒤 유료 운영</p>
+        </article>
+      </div>
+
+      <div class="channel-box">
+        <div class="channel-head">
+          <h3>촬영 1회 → 8채널 동시 노출 <span class="osmu">OSMU</span></h3>
+          <p>인쇄비 0원 디지털 쿠폰북 · 원소스 멀티유즈</p>
+        </div>
+        <ul class="channel-list" id="channelList"></ul>
+        <p class="channel-hl"><span class="badge badge-xhs">샤오홍슈</span> 중국 관광객 유입 포인트 — 부산 여행객이 실제로 검색하는 채널</p>
+      </div>
+
+      <div class="coupon-explain">
+        <div>
+          <h3>네이버 카페 회원 등급별 차등 쿠폰</h3>
+          <p>카페 회원이 <strong>1만 명 이상</strong>이 되면 업체가 설득되기 시작합니다. 초기에는 과장하지 않고, 촬영 레퍼런스부터 쌓습니다.</p>
+        </div>
+        <div class="grade-grid">
+          <div class="grade-card"><span class="grade-name">일반 회원</span><span class="grade-example">예: 음료 1잔 서비스</span></div>
+          <div class="grade-card grade-vip"><span class="grade-name">우수 회원</span><span class="grade-example">예: 더 큰 혜택 · 할인 + 사이드</span></div>
+        </div>
+      </div>
+
+      <div class="partner-cta">
+        <div>
+          <p class="partner-cta-title">“블로그 시작하는데 촬영해도 될까요?”</p>
+          <p>부산 지역 식당 사장님이라면 무료 촬영을 신청해 주세요. 레뷰에 광고비를 써 본 업체를 우선으로 찾아갑니다.</p>
+        </div>
+        <a class="btn btn-primary" id="contactBtn" href="#partner">무료 촬영 신청 · 문의</a>
+      </div>
+      <p class="seed-line">택배 가능한 <strong>소스 · 밀키트 · 디저트</strong>는 온라인 판매 상담도 도와드립니다 — “온라인으로 판매 원하시면 연락 주세요.”</p>
+    </div>
+  </section>
+
+  <!-- 운영 노트 · 실행 5단계 -->
+  <section id="roadmap" class="section section-roadmap" aria-labelledby="roadmapTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">NOTE · 運営メモ</p>
+        <h2 id="roadmapTitle">운영 노트 · 실행 5단계</h2>
+        <p class="section-desc">지금은 ①단계 — 사이트를 크게 벌리기보다 <strong>촬영 레퍼런스부터 쌓는 단계</strong>입니다.</p>
+      </div>
+      <ol class="roadmap">
+        <li class="current">
+          <span class="step-no">①</span>
+          <div><h3>레뷰 업체만 골라 블로그 촬영 <span class="now-tag">지금 단계</span></h3><p>레뷰 부산 맛집 54곳 리스트에서 우선순위 S/A부터 방문</p></div>
+        </li>
+        <li><span class="step-no">②</span><div><h3>레퍼런스 쌓기</h3><p>직접 촬영한 사진·영상을 8채널에 동시 노출</p></div></li>
+        <li><span class="step-no">③</span><div><h3>반응 좋은 업체만 카페 제휴업체로 등록</h3><p>네이버 카페 회원 1만 명 이상이 목표 기준</p></div></li>
+        <li><span class="step-no">④</span><div><h3>카페 회원 할인으로 실제 손님 방문 만들기</h3><p>일반 회원 / 우수 회원 차등 쿠폰</p></div></li>
+        <li><span class="step-no">⑤</span><div><h3>숫자 증명되면 배너 광고비 받기</h3><p>일반 등록 무료 · 상단 고정 유료 · 메인 배너 유료</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><span data-bind="brandName">부산픽 가이드</span> · <span data-bind="brandSub">부산 식당안내소</span></p>
+      <p class="footer-small">직접 다녀와 촬영한 곳만 소개합니다. 이 페이지는 시안(v1)이며 샘플 정보가 포함되어 있습니다.</p>
+    </div>
+    <p class="footer-small">© 2026 <span data-bind="brandName">부산픽 가이드</span></p>
+  </div>
+</footer>
+
+<!-- ⑥ 상세 모달 / 모바일 시트 -->
+<div class="modal" id="storeModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-sheet" role="document">
+    <button class="modal-close" type="button" aria-label="닫기" data-close>✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
